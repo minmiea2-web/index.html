@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Fashion Store | ร้านเสื้อผ้าออนไลน์</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; transition: all 0.3s ease; }
+        body { margin: 0; background-color: #f8f9fa; color: #333; }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #1a1a1a; }
+        .nav-links a { margin: 0 15px; text-decoration: none; color: #666; font-size: 14px; }
+        .nav-links a:hover { color: #ff4757; }
+        
+        .cart-btn {
+            background: #1a1a1a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-btn:hover { background: #ff4757; transform: scale(1.05); }
+
+        /* Hero Section - แก้ไขความโล่งด้านบน */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero h2 { font-size: 3rem; margin: 0; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* Container */
+        .container { width: 85%; max-width: 1200px; margin: 0 auto; }
+
+        /* Category Filter */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            padding: 8px 25px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .filter-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+
+        /* Product Grid 4 Columns */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .product-grid { grid-template-columns: repeat(1, 1fr); } }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff4757;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1;
+        }
+
+        .product-card img { width: 100%; height: 320px; object-fit: cover; }
+        
+        .product-info { padding: 20px; text-align: left; }
+        .product-info h4 { margin: 0 0 10px 0; font-size: 16px; color: #2d3436; }
+        .price { color: #1a1a1a; font-size: 18px; font-weight: 700; margin-bottom: 15px; }
+        
+        .add-btn {
+            background: #f1f2f6;
+            color: #1a1a1a;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .add-btn:hover { background: #1a1a1a; color: white; }
+
+        /* Cart Panel */
+        .cart-panel {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 380px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-panel.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid #eee; 
+        }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+        
+        .checkout-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #888;
+            padding: 50px 8% 20px;
+            text-align: center;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+        .footer-content h3 { color: white; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MODERN CLOSET</div>
+        <div class="nav-links">
+            <a href="#">หน้าแรก</a>
+            <a href="#">ผู้ชาย</a>
+            <a href="#">ผู้หญิง</a>
+            <a href="#">โปรโมชั่น</a>
+        </div>
+        <div class="cart-btn" onclick="toggleCart()">
+            <span>🛒</span>
+            <span id="cart-count">0</span> รายการ
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h2>NEW COLLECTION 2024</h2>
+        <p>ยกระดับสไตล์ของคุณด้วยเสื้อผ้าคุณภาพพรีเมียม</p>
+        <button class="filter-btn active" style="margin-top:20px; padding: 12px 35px;">ช้อปเลย</button>
+    </div>
+
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active">ทั้งหมด</button>
+            <button class="filter-btn">เสื้อยืด</button>
+            <button class="filter-btn">เสื้อเชิ้ต</button>
+            <button class="filter-btn">กางเกง</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            </div>
+    </div>
+
+    <div id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h2>ตะกร้าของคุณ</h2>
+            <button onclick="toggleCart()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="total-text" style="font-size: 20px; font-weight: bold; display: flex; justify-content: space-between;">
+            <span>ยอดรวม:</span>
+            <span><span id="total-price">0</span> ฿</span>
+        </div>
+        <button class="checkout-btn">ชำระเงินตอนนี้</button>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>เกี่ยวกับเรา</h3>
+                <p>เราคัดสรรเสื้อผ้าที่ดีที่สุดเพื่อคุณ มั่นใจได้ในคุณภาพและการบริการ</p>
+            </div>
+            <div>
+                <h3>ช่วยเหลือ</h3>
+                <p>การจัดส่งสินค้า<br>การเปลี่ยนคืนสินค้า<br>ติดตามพัสดุ</p>
+            </div>
+            <div>
+                <h3>ติดต่อเรา</h3>
+                <p>Email: contact@moderncloset.com<br>Tel: 02-xxx-xxxx</p>
+            </div>
+        </div>
+        <hr style="border:0; border-top:1px solid #333;">
+        <p>&copy; 2024 MODERN CLOSET. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Premium Cotton White", price: 390, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500", tag: "Hot" },
+            { id: 2, name: "Oversize Black Tee", price: 450, img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500", tag: "New" },
+            { id: 3, name: "Oxford Blue Shirt", price: 890, img: "https://www.everlane.com/products/womens-relaxed-oxford-shirt-light-blue", tag: "Sale" },
+            { id: 4, name: "Urban Grey Hoodie", price: 1290, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500", tag: "" },
+            { id: 5, name: "Chino Pants Slim Fit", price: 990, img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500", tag: "" },
+            { id: 6, name: "Denim Jacket Classic", price: 1590, img: "https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=500", tag: "Hot" },
+            { id: 7, name: "Striped Summer Shirt", price: 590, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500", tag: "" },
+            { id: 8, name: "Cargo Shorts Khaki", price: 650, img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500", tag: "Sale" }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            products.forEach(p => {
+                productList.innerHTML += `
+                    <div class="product-card">
+                        ${p.tag ? `<div class="badge">${p.tag}</div>` : ''}
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="product-info">
+                            <h4>${p.name}</h4>
+                            <div class="price">${p.price.toLocaleString()} ฿</div>
+                            <button class="add-btn" onclick="addToCart(${p.id})">เพิ่มลงตะกร้า</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            if(!document.getElementById('cart-panel').classList.contains('active')) toggleCart();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = "";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div style="flex-grow:1">
+                            <div style="font-weight:600">${item.name}</div>
+                            <div style="color:#ff4757">${item.price} ฿</div>
+                        </div>
+                        <button onclick="removeItem(${index})" style="border:none; background:none; color:#ccc; cursor:pointer;">ลบ</button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('total-price').innerText = total.toLocaleString();
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('active');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
